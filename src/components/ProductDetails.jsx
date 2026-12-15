@@ -1,14 +1,15 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router";
+import { useContext, useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { fetchProducts } from "../api/productsApi";
 import JewelryLoader from "./Loader";
+import { CartContext } from "../Context/CartContext";
 
 function ProductDetails() {
   const { productId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { addToCart, openCart } = useOutletContext();
-
+  const { addToCart } = useContext(CartContext);
+  
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [sizeSelection, setSizeSelection] = useState({ productId: null, size: null });
@@ -60,6 +61,7 @@ function ProductDetails() {
   function handleAddToCart() {
     if (isSizeMissing) return;
     addToCart(product, selectedSize || "One Size");
+    onAddToCart(product, selectedSize || "One Size");
     openCart();
   }
 

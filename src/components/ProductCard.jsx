@@ -1,8 +1,11 @@
 import { Link, useLocation, useOutletContext } from "react-router";
 
+import { useContext } from "react";
+import { CartContext } from "../Context/CartContext";
+
 function ProductCard({ product }) {
   const location = useLocation();
-  const { addToCart } = useOutletContext();
+  const { addToCart } = useContext(CartContext);
 
   const hasRealSizes =
     product.sizes &&
@@ -53,7 +56,9 @@ function ProductCard({ product }) {
           </Link>
         ) : (
           <button
-            onClick={() => addToCart({ ...product, selectedSize: "One Size" })}
+            onClick={() =>{
+               addToCart({ ...product, selectedSize: "One Size" })}
+            }
             className="mt-6 flex w-full items-center justify-center rounded-xl border border-[#7b1833]/70 bg-[#6f152e]/90 px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8b1d3c]"
           >
             Add to bag →

@@ -1,6 +1,10 @@
 import { NavLink } from "react-router";
+import { useContext } from "react";
+import { CartContext } from "../Context/CartContext";
 
-function Header({ cartCount, onOpenCart }) {
+function Header({ onOpenCart }) {
+  const {cartCount} = useContext(CartContext)
+  
   const links = [
 
 {
