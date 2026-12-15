@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useOutletContext, useParams } from "react-router";
 import { fetchProducts } from "../api/productsApi";
 import JewelryLoader from "./Loader";
 import { CartContext } from "../Context/CartContext";
@@ -8,8 +8,9 @@ function ProductDetails() {
   const { productId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { addToCart } = useContext(CartContext);
-  
+  const { openCart,addToCart } = useOutletContext();
+  const { addToCart: onAddToCart } = useContext(CartContext);
+
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [sizeSelection, setSizeSelection] = useState({ productId: null, size: null });

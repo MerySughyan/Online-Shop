@@ -5,12 +5,12 @@ import CartProvider from "./Context/CartContext";
 import App from "./App";
 import "./index.css";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-     <CartProvider>
+      <CartProvider>
         <App />
       </CartProvider>
     </BrowserRouter>
-  </StrictMode>,
-)
+  </StrictMode>
+);
