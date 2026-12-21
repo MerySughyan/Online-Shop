@@ -1,7 +1,6 @@
 import { NavLink } from "react-router";
 
 const footerLinks = [
-  { label: "Collections", href: "/#collections" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Login/Register", href: "/loginRegister" },
 ];

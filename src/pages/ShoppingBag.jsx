@@ -13,9 +13,13 @@ function ShoppingBag({ onClose }) {
           <span aria-hidden="true" className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#d7c1a5]/20 text-2xl text-[#d7c1a5]">✧</span>
           <h3 className="mt-5 font-serif text-2xl text-[#eadbc7]">Your bag is waiting.</h3>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/45">Explore the collection and find a piece that feels like it was made for you.</p>
-          <button type="button" onClick={onClose} className="mt-6 rounded-full bg-[#6f152e] px-6 py-3 text-sm font-semibold transition hover:bg-[#8b1d3c]">
-            Continue browsing <span aria-hidden="true">→</span>
-          </button>
+          <a
+  href="/#products"
+  onClick={onClose}
+  className="mt-6 inline-block rounded-full bg-[#6f152e] px-6 py-3 text-sm font-semibold transition hover:bg-[#8b1d3c]"
+>
+  Continue browsing <span aria-hidden="true">→</span>
+</a>
         </div>
       ) : (
         <>

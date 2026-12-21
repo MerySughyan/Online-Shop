@@ -1,6 +1,8 @@
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useOutletContext } from "react-router";
 
 function DashboardLayout() {
+  const outletContext = useOutletContext();
+
   const getLinkClass = ({ isActive }) =>
     `block rounded-lg px-4 py-2 transition-colors ${
       isActive
@@ -20,9 +22,11 @@ function DashboardLayout() {
             <NavLink to="/dashboard" end className={getLinkClass}>
               Dashboard
             </NavLink>
+
             <NavLink to="/dashboard/profile" className={getLinkClass}>
               Profile
             </NavLink>
+
             <NavLink to="/dashboard/settings" className={getLinkClass}>
               Settings
             </NavLink>
@@ -30,7 +34,7 @@ function DashboardLayout() {
         </aside>
 
         <main className="min-w-0">
-          <Outlet />
+          <Outlet context={outletContext} />
         </main>
       </div>
     </div>

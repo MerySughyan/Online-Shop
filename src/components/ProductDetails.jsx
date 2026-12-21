@@ -77,15 +77,13 @@ function ProductDetails() {
   const isSizeMissing = hasRealSizes && !selectedSize;
 
   function handleAddToCart() {
-    if (isSizeMissing) return;
+  if (isSizeMissing) return;
 
-    addToCart({
-      ...product,
-      selectedSize: selectedSize || "One Size",
-    });
-
-    openCart();
-  }
+  addToCart({
+    ...product,
+    selectedSize: selectedSize || "One Size",
+  });
+}
 
   return (
     <section className="mx-auto max-w-5xl px-5 py-10 text-[#f4ebd9] sm:px-8">
