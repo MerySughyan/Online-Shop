@@ -1,15 +1,15 @@
 import { Routes, Route } from "react-router";
+import { Snowfall } from "falling-snow/react";
+
+import MainLayout from "./components/MainLayout";
+import DashboardLayout from "./components/DashboardLayout";
+import ProductDetails from "./components/ProductDetails";
 
 import Home from "./pages/home";
-import MainLayout from "./components/MainLayout";
-import ProductDetails from "./components/ProductDetails";
-import DashboardLayout from "./components/DashboardLayout";
+import LoginRegister from "./pages/LoginRegister";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
-import LoginRegister from "./pages/LoginRegister";
-
-import { Snowfall } from "falling-snow/react";
 
 function App() {
   return (

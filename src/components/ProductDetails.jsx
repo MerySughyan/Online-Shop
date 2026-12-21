@@ -1,5 +1,11 @@
 import { useContext, useEffect, useState } from "react";
-import { useLocation, useNavigate, useOutletContext, useParams } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useParams,
+} from "react-router";
+
 import { fetchProducts } from "../api/productsApi";
 import JewelryLoader from "./Loader";
 import { CartContext } from "../Context/CartContext";
@@ -8,22 +14,30 @@ function ProductDetails() {
   const { productId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { openCart,addToCart } = useOutletContext();
-  const { addToCart: onAddToCart } = useContext(CartContext);
+
+  const { openCart } = useOutletContext();
+  const { addToCart } = useContext(CartContext);
 
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [sizeSelection, setSizeSelection] = useState({ productId: null, size: null });
-  const selectedSize = sizeSelection.productId === productId ? sizeSelection.size : null;
+  const [sizeSelection, setSizeSelection] = useState({
+    productId: null,
+    size: null,
+  });
+
+  const selectedSize =
+    sizeSelection.productId === productId ? sizeSelection.size : null;
 
   useEffect(() => {
     async function loadProduct() {
       setIsLoading(true);
+
       try {
         const products = await fetchProducts();
         const matchingProduct = products.find(
           (item) => item.id === Number(productId)
         );
+
         setProduct(matchingProduct ?? null);
       } catch {
         setProduct(null);
@@ -38,10 +52,12 @@ function ProductDetails() {
   if (isLoading) return <JewelryLoader />;
 
   if (!product) {
-   
     return (
       <section className="p-8 text-[#f4ebd9]">
-        <h1 className="text-2xl font-bold text-red-400">Product Not Found</h1>
+        <h1 className="text-2xl font-bold text-red-400">
+          Product Not Found
+        </h1>
+
         <button
           type="button"
           onClick={() => navigate("/")}
@@ -57,12 +73,17 @@ function ProductDetails() {
     product.sizes?.length > 0 &&
     !product.sizes.includes("One Size") &&
     !product.sizes.includes("Adjustable");
+
   const isSizeMissing = hasRealSizes && !selectedSize;
 
   function handleAddToCart() {
     if (isSizeMissing) return;
-    addToCart(product, selectedSize || "One Size");
-    onAddToCart(product, selectedSize || "One Size");
+
+    addToCart({
+      ...product,
+      selectedSize: selectedSize || "One Size",
+    });
+
     openCart();
   }
 
@@ -86,16 +107,26 @@ function ProductDetails() {
         </div>
 
         <div className="w-full overflow-y-auto p-8 md:w-1/2">
-          <p className="mb-2 text-sm uppercase tracking-widest text-gray-400">{product.category}</p>
+          <p className="mb-2 text-sm uppercase tracking-widest text-gray-400">
+            {product.category}
+          </p>
+
           <h1 className="mb-4 font-serif text-4xl">{product.title}</h1>
-          <p className="mb-6 text-2xl font-bold">{product.price.toFixed(2)} EUR</p>
-          <p className="mb-8 text-sm leading-relaxed text-gray-300">{product.description}</p>
+
+          <p className="mb-6 text-2xl font-bold">
+            {product.price.toFixed(2)} EUR
+          </p>
+
+          <p className="mb-8 text-sm leading-relaxed text-gray-300">
+            {product.description}
+          </p>
 
           {hasRealSizes && (
             <div className="mb-8">
               <h2 className="mb-3 text-sm uppercase tracking-widest">
                 Size <span className="text-red-400">*</span>
               </h2>
+
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size) => (
                   <button
@@ -144,8 +175,11 @@ function ProductDetails() {
               <details key={label} className="group cursor-pointer">
                 <summary className="flex list-none items-center justify-between font-semibold">
                   {label}
-                  <span className="transition-transform group-open:rotate-180">▼</span>
+                  <span className="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
                 </summary>
+
                 <p className="mt-2 pl-2 text-gray-400">{detail}</p>
               </details>
             ))}

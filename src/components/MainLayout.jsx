@@ -7,6 +7,29 @@ import ShoppingBag from "../pages/ShoppingBag";
 
 function MainLayout() {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  function loginUser(email, password) {
+    if (!email || !password) {
+      return "Please fill in all fields.";
+    }
+
+    setUser({ email });
+    return null;
+  }
+
+  function registerUser(fullName, email, password) {
+    if (!fullName || !email || !password) {
+      return "Please fill in all fields.";
+    }
+
+    setUser({ fullName, email });
+    return null;
+  }
+
+  function logoutUser() {
+    setUser(null);
+  }
 
   function openCart() {
     setIsCartOpen(true);
@@ -21,10 +44,18 @@ function MainLayout() {
       <Header onOpenCart={openCart} />
 
       <main className="flex-1 bg-[#090909]">
-        <Outlet />
+        <Outlet
+          context={{
+            loginUser,
+            registerUser,
+            openCart,
+            currentUser: user,
+            logoutUser,
+          }}
+        />
       </main>
 
-      <Footer />
+      <Footer onOpenCart={openCart} />
 
       {isCartOpen && (
         <div

@@ -6,7 +6,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:min-h-[560px] md:grid-cols-[1.05fr_0.95fr] md:py-24">
         <div className="relative z-10 max-w-2xl">
           <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#d7c1a5] sm:text-xs"><span className="h-px w-8 bg-[#7b1833]" />Made to be remembered</p>
-          <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-tight text-[#eadbc7] sm:text-6xl lg:text-7xl">Le beauté du<br /><span className="font-normal italic text-[#d7c1a5]">mystère.</span></h1>
+          <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-tight text-[#eadbc7] sm:text-6xl lg:text-7xl">La beauté du<br /><span className="font-normal italic text-[#d7c1a5]">mystère.</span></h1>
           <p className="mt-6 max-w-lg text-sm leading-7 text-[#d9cbbb]/65 sm:text-base">A considered collection of timeless pieces, selected for those who find beauty in the details.</p>
           <div className="mt-9 flex flex-wrap items-center gap-5">
             <a href="#products" className="inline-flex items-center gap-3 rounded-full bg-[#6f152e] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8b1d3c] focus:outline-none focus:ring-2 focus:ring-[#a83a58]">Explore the collection <span aria-hidden="true">→</span></a>

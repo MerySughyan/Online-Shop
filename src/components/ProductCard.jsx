@@ -1,5 +1,4 @@
-import { Link, useLocation, useOutletContext } from "react-router";
-
+import { Link, useLocation } from "react-router";
 import { useContext } from "react";
 import { CartContext } from "../Context/CartContext";
 
@@ -29,6 +28,7 @@ function ProductCard({ product }) {
           loading="lazy"
           className="h-full w-auto max-w-full rounded-md object-contain shadow-lg transition duration-500 group-hover:scale-[1.06]"
         />
+
         <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/55 px-3 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-[#eadbc7]/80">
           {product.category}
         </span>
@@ -43,7 +43,9 @@ function ProductCard({ product }) {
 
         <p className="mt-3 text-lg font-semibold tracking-tight text-[#d7c1a5]">
           {product.price.toLocaleString()}{" "}
-          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/40">EUR</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/40">
+            EUR
+          </span>
         </p>
 
         {hasRealSizes ? (
@@ -56,9 +58,10 @@ function ProductCard({ product }) {
           </Link>
         ) : (
           <button
-            onClick={() =>{
-               addToCart({ ...product, selectedSize: "One Size" })}
-            }
+            type="button"
+            onClick={() => {
+              addToCart({ ...product, selectedSize: "One Size" });
+            }}
             className="mt-6 flex w-full items-center justify-center rounded-xl border border-[#7b1833]/70 bg-[#6f152e]/90 px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8b1d3c]"
           >
             Add to bag →

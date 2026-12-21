@@ -1,28 +1,27 @@
-import { createContext } from "react";
-import { useState } from "react";
+import { createContext, useState } from "react";
 
 export const CartContext = createContext();
 
-function CartProvider ({children}){
-  const [cart,setCart]=useState([])
-    const addToCart = (product) => {
-      
-        setCart((prev) => [...prev, product]);
-    };
+function CartProvider({ children }) {
+  const [cart, setCart] = useState([]);
 
-    const cartCount = cart.length;
+  const addToCart = (product) => {
+    setCart((prev) => [...prev, product]);
+  };
 
-    const data = {
+  const cartCount = cart.length;
+
+  const data = {
     cart,
     cartCount,
-    addToCart
+    addToCart,
   };
+
   return (
     <CartContext.Provider value={data}>
       {children}
     </CartContext.Provider>
   );
-
- }
+}
 
 export default CartProvider;
