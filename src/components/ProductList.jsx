@@ -1,12 +1,15 @@
-import ProductCard from "./ProductCard";
 import { useEffect, useState } from "react";
-import { fetchProducts } from "../api/productsApi";
+import ProductCard from "./ProductCard";
+import SearchFilter from "./SearchFilter";
 import JewelryLoader from "./Loader";
+import useProductFilter from "../hooks/useProductFilter";
+import { fetchProducts } from "../api/productsApi";
 
 function ProductList() {
   const [productsData, setProductsData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("All pieces");
+  const { filters, updateFilter, resetFilters, categories, filteredProducts } =
+    useProductFilter(productsData);
 
   useEffect(() => {
     async function loadProducts() {
@@ -23,13 +26,6 @@ function ProductList() {
 
     loadProducts();
   }, []);
-
-  const filteredProducts =
-    activeCategory === "All pieces"
-      ? productsData
-      : productsData.filter(
-          (product) => product.category === activeCategory
-        );
 
   if (isLoading) {
     return <JewelryLoader />;
@@ -50,7 +46,7 @@ function ProductList() {
           </p>
 
           <h2 className="font-serif text-4xl font-medium tracking-tight text-[#eadbc7] md:text-5xl">
-            Our collection<span className="text-[#7b1833]">.</span>
+            Our collection
           </h2>
 
           <p className="mt-3 max-w-lg text-sm leading-6 text-white/45">
@@ -58,25 +54,22 @@ function ProductList() {
           </p>
         </div>
 
-        <a
-          href="#story"
-          className="group inline-flex w-fit items-center gap-3 border-b border-[#c8ae8d]/30 pb-2 text-xs font-medium uppercase tracking-[0.16em] text-[#d7c1a5] transition hover:border-[#d7c1a5]"
-        >
-          Discover our world{" "}
-          <span className="transition group-hover:translate-x-1">→</span>
-        </a>
+       
       </div>
+
+      <SearchFilter filters={filters} onChange={updateFilter} onReset={resetFilters} />
 
       <nav
         aria-label="Shop by category"
         className="mb-8 flex gap-2 overflow-x-auto pb-2"
       >
-        {["All pieces", "Necklaces", "Rings", "Bracelets"].map((category) => (
+        {categories.map((category) => (
           <button
             key={category}
-            onClick={() => setActiveCategory(category)}
+            type="button"
+            onClick={() => updateFilter("category", category)}
             className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs transition ${
-              activeCategory === category
+              filters.category === category
                 ? "border-[#6f152e] bg-[#6f152e] text-white"
                 : "border-white/10 text-white/55 hover:border-[#7b1833]/70 hover:text-[#eadbc7]"
             }`}
@@ -85,6 +78,10 @@ function ProductList() {
           </button>
         ))}
       </nav>
+
+      {filteredProducts.length === 0 && (
+        <p className="py-10 text-center text-white/50">No pieces found.</p>
+      )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredProducts.map((product) => (
@@ -126,7 +123,7 @@ function ProductList() {
             href="#products"
             className="inline-flex w-fit items-center gap-3 rounded-full border border-[#d7c1a5]/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#eadbc7] transition hover:border-[#d7c1a5] hover:bg-white/5"
           >
-            Find your piece <span aria-hidden="true">↗</span>
+            Find your piece 
           </a>
         </div>
       </div>

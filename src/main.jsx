@@ -4,13 +4,16 @@ import { BrowserRouter } from "react-router";
 
 import App from "./App";
 import CartProvider from "./Context/CartContext";
+import WishlistProvider from "./Context/WishlistContext";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <CartProvider>
-        <App />
+        <WishlistProvider>
+          <App />
+        </WishlistProvider>
       </CartProvider>
     </BrowserRouter>
   </StrictMode>

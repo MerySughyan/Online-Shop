@@ -1,10 +1,13 @@
 import { Link, useLocation } from "react-router";
 import { useContext } from "react";
 import { CartContext } from "../Context/CartContext";
+import { WishlistContext } from "../Context/WishlistContext";
 
 function ProductCard({ product }) {
   const location = useLocation();
   const { addToCart } = useContext(CartContext);
+  const { wishlist, toggleWishlist } = useContext(WishlistContext);
+  const isLiked = wishlist.includes(product.id);
 
   const hasRealSizes =
     product.sizes &&
@@ -16,7 +19,19 @@ function ProductCard({ product }) {
   const linkState = { from: location.pathname };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#7b1833]/60 hover:shadow-xl hover:shadow-[#4b1022]/20">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#7b1833]/60 hover:shadow-xl hover:shadow-[#4b1022]/20">
+      <button
+        type="button"
+        onClick={() => toggleWishlist(product.id)}
+        aria-label={isLiked ? "Remove from wishlist" : "Add to wishlist"}
+        aria-pressed={isLiked}
+        className={`absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/60 text-xl transition hover:scale-110 ${
+          isLiked ? "text-[#c02a50]" : "text-[#eadbc7]"
+        }`}
+      >
+        {isLiked ? "♥" : "♡"}
+      </button>
+
       <Link
         to={detailsLink}
         state={linkState}
@@ -59,9 +74,7 @@ function ProductCard({ product }) {
         ) : (
           <button
             type="button"
-            onClick={() => {
-              addToCart({ ...product, selectedSize: "One Size" });
-            }}
+            onClick={() => addToCart({ ...product, selectedSize: "One Size" })}
             className="mt-6 flex w-full items-center justify-center rounded-xl border border-[#7b1833]/70 bg-[#6f152e]/90 px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8b1d3c]"
           >
             Add to bag →

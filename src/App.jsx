@@ -6,6 +6,7 @@ import DashboardLayout from "./components/DashboardLayout";
 import ProductDetails from "./components/ProductDetails";
 
 import Home from "./pages/home";
+import Wishlist from "./pages/Wishlist";
 import LoginRegister from "./pages/LoginRegister";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
@@ -17,6 +18,7 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/loginRegister" element={<LoginRegister />} />
           <Route path="/products/:productId" element={<ProductDetails />} />
 

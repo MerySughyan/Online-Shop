@@ -2,10 +2,8 @@ import { useContext } from "react";
 import { CartContext } from "../Context/CartContext";
 
 function ShoppingBag({ onClose }) {
-  const { cart, removeFromCart } = useContext(CartContext);
-
+  const { cart } = useContext(CartContext);
   const total = cart.reduce((sum, product) => sum + product.price, 0);
-
   return (
     <div className="bg-[#0b0a0a] p-5 text-white sm:p-7">
       {cart.length === 0 ? (
@@ -37,7 +35,6 @@ function ShoppingBag({ onClose }) {
                     <p className="mt-1 text-xs text-white/45">Size: {product.selectedSize}</p>
                   )}
                   <button type="button" 
-                  // onClick={() => removeFromCart(index)}
                    className="mt-2 w-fit text-[11px] text-white/40 underline decoration-white/20 underline-offset-4 hover:text-rose-200">
                     Remove
                   </button>

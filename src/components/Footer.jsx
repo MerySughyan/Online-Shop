@@ -3,6 +3,7 @@ import { NavLink } from "react-router";
 const footerLinks = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Login/Register", href: "/loginRegister" },
+  { label: "Wishlist", href: "/wishlist" },
 ];
 
 function Footer({ onOpenCart }) {

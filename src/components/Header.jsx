@@ -1,11 +1,21 @@
 import { NavLink } from "react-router";
 import { useContext } from "react";
 import { CartContext } from "../Context/CartContext";
+import { WishlistContext } from "../Context/WishlistContext";
 
 function Header({ onOpenCart }) {
   const { cartCount } = useContext(CartContext);
+  const { wishlist } = useContext(WishlistContext);
 
   const links = [
+    {
+      label: "Wishlist",
+      href: "/wishlist",
+      icon: (
+        <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z" />
+      ),
+      badge: wishlist.length,
+    },
     {
       label: "Shopping Bag",
       icon: (
@@ -100,12 +110,7 @@ function Header({ onOpenCart }) {
             }
 
             return (
-              <NavLink
-                key={label}
-                to={href}
-                aria-label={label}
-                className={className}
-              >
+              <NavLink key={label} to={href} aria-label={label} className={className}>
                 {content}
               </NavLink>
             );
