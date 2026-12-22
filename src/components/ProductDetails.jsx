@@ -77,13 +77,13 @@ function ProductDetails() {
   const isSizeMissing = hasRealSizes && !selectedSize;
 
   function handleAddToCart() {
-  if (isSizeMissing) return;
+    if (isSizeMissing) return;
 
-  addToCart({
-    ...product,
-    selectedSize: selectedSize || "One Size",
-  });
-}
+    addToCart({
+      ...product,
+      selectedSize: selectedSize || "One Size",
+    });
+  }
 
   return (
     <section className="mx-auto max-w-5xl px-5 py-10 text-[#f4ebd9] sm:px-8">
@@ -132,11 +132,10 @@ function ProductDetails() {
                     type="button"
                     onClick={() => setSizeSelection({ productId, size })}
                     aria-pressed={selectedSize === size}
-                    className={`rounded border px-4 py-2 text-sm transition-colors ${
-                      selectedSize === size
+                    className={`rounded border px-4 py-2 text-sm transition-colors ${selectedSize === size
                         ? "border-[#d7c1a5] bg-[#d7c1a5]/10 text-[#d7c1a5]"
                         : "border-gray-600 hover:border-[#7a1a33] hover:bg-[#7a1a33]/20"
-                    }`}
+                      }`}
                   >
                     {size}
                   </button>
@@ -155,11 +154,10 @@ function ProductDetails() {
             type="button"
             onClick={handleAddToCart}
             disabled={isSizeMissing}
-            className={`mb-8 w-full rounded-full py-4 text-lg font-bold transition-colors ${
-              isSizeMissing
+            className={`mb-8 w-full rounded-full py-4 text-lg font-bold transition-colors ${isSizeMissing
                 ? "cursor-not-allowed bg-gray-600 text-gray-400"
                 : "bg-[#7a1a33] text-white hover:bg-[#5a1225]"
-            }`}
+              }`}
           >
             {isSizeMissing ? "Select a size first" : "Add to bag →"}
           </button>

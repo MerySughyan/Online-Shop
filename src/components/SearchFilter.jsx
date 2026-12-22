@@ -37,14 +37,6 @@ function SearchFilter({ filters, onChange, onReset }) {
         <input type="number" min="0" name="maxPrice" value={filters.maxPrice}
           onChange={handleChange} placeholder="Max EUR" className={`w-32 ${fieldClass}`} />
 
-        <select name="sort" value={filters.sort} onChange={handleChange}
-          aria-label="Sort" className={fieldClass}>
-          <option value="default">Recommended</option>
-          <option value="newest">Newest</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
-        </select>
-
         <button type="button" onClick={handleReset} className={fieldClass}>
           Clear
         </button>

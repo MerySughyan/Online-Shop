@@ -54,7 +54,7 @@ function ProductList() {
           </p>
         </div>
 
-       
+
       </div>
 
       <SearchFilter filters={filters} onChange={updateFilter} onReset={resetFilters} />
@@ -68,11 +68,10 @@ function ProductList() {
             key={category}
             type="button"
             onClick={() => updateFilter("category", category)}
-            className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs transition ${
-              filters.category === category
-                ? "border-[#6f152e] bg-[#6f152e] text-white"
-                : "border-white/10 text-white/55 hover:border-[#7b1833]/70 hover:text-[#eadbc7]"
-            }`}
+            className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs transition ${filters.category === category
+              ? "border-[#6f152e] bg-[#6f152e] text-white"
+              : "border-white/10 text-white/55 hover:border-[#7b1833]/70 hover:text-[#eadbc7]"
+              }`}
           >
             {category}
           </button>
@@ -84,11 +83,12 @@ function ProductList() {
       )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
+        {[...filteredProducts]
+          .sort((a, b) => a.id - b.id)
+          .map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
       </div>
-
       <div
         id="story"
         className="relative mt-20 overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_90%_50%,rgba(111,21,46,0.22),transparent_45%),linear-gradient(115deg,#151112,#0b0b0b)] px-7 py-10 sm:px-10 md:mt-28 md:px-14 md:py-14"
@@ -123,7 +123,7 @@ function ProductList() {
             href="#products"
             className="inline-flex w-fit items-center gap-3 rounded-full border border-[#d7c1a5]/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#eadbc7] transition hover:border-[#d7c1a5] hover:bg-white/5"
           >
-            Find your piece 
+            Find your piece
           </a>
         </div>
       </div>

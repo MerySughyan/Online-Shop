@@ -4,10 +4,9 @@ function DashboardLayout() {
   const outletContext = useOutletContext();
 
   const getLinkClass = ({ isActive }) =>
-    `block rounded-lg px-4 py-2 transition-colors ${
-      isActive
-        ? "bg-[#6f152e] font-semibold text-[#fffaf3]"
-        : "text-[#d9cbbb]/70 hover:bg-white/10 hover:text-[#eadbc7]"
+    `block rounded-lg px-4 py-2 transition-colors ${isActive
+      ? "bg-[#6f152e] font-semibold text-[#fffaf3]"
+      : "text-[#d9cbbb]/70 hover:bg-white/10 hover:text-[#eadbc7]"
     }`;
 
   return (

@@ -36,8 +36,8 @@ function LoginRegister() {
     setAuthError("");
     if (Object.keys(nextErrors).length === 0) {
       const result = isRegister
-  ? registerUser(String(formData.get("fullName")).trim(), email, password)
-  : loginUser(email, password);
+        ? registerUser(String(formData.get("fullName")).trim(), email, password)
+        : loginUser(email, password);
       if (result) setAuthError(result);
       else setSubmitted(true);
     }

@@ -12,12 +12,12 @@ function ShoppingBag({ onClose }) {
           <h3 className="mt-5 font-serif text-2xl text-[#eadbc7]">Your bag is waiting.</h3>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/45">Explore the collection and find a piece that feels like it was made for you.</p>
           <a
-  href="/#products"
-  onClick={onClose}
-  className="mt-6 inline-block rounded-full bg-[#6f152e] px-6 py-3 text-sm font-semibold transition hover:bg-[#8b1d3c]"
->
-  Continue browsing <span aria-hidden="true">→</span>
-</a>
+            href="/#products"
+            onClick={onClose}
+            className="mt-6 inline-block rounded-full bg-[#6f152e] px-6 py-3 text-sm font-semibold transition hover:bg-[#8b1d3c]"
+          >
+            Continue browsing <span aria-hidden="true">→</span>
+          </a>
         </div>
       ) : (
         <>
@@ -34,8 +34,8 @@ function ShoppingBag({ onClose }) {
                   {product.selectedSize && (
                     <p className="mt-1 text-xs text-white/45">Size: {product.selectedSize}</p>
                   )}
-                  <button type="button" 
-                   className="mt-2 w-fit text-[11px] text-white/40 underline decoration-white/20 underline-offset-4 hover:text-rose-200">
+                  <button type="button"
+                    className="mt-2 w-fit text-[11px] text-white/40 underline decoration-white/20 underline-offset-4 hover:text-rose-200">
                     Remove
                   </button>
                 </div>
